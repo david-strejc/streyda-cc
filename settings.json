@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "12000000",
+    "BASH_MAX_TIMEOUT_MS": "12000000",
+    "MCP_TOOL_TIMEOUT": "12000000"
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "claude-powerline --theme tokyo-night --style powerline --basename"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/local/bin/post_tool_inject.js"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cp \"$(cat | jq -r .transcript_path)\" ~/claude-conversations/$(date +%Y%m%d-%H%M%S)-$(cat | jq -r .session_id).jsonl"
+          }
+        ]
+      }
+    ]
+  },
+  "feedbackSurveyState": {
+    "lastShownTime": 1754035732527
+  }
+}
